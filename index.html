@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love You Doaa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #333;
+            position: relative;
+        }
+
+        /* Photo Background (ZOOMED OUT) */
+        .photo-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url("https://raw.githubusercontent.com/Mustafa3li0/Doaa.jpg/main/Doaa.jpg");
+            background-size: 85% auto; /* 🔍 ZOOM OUT */
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            transition: opacity 1s ease;
+            opacity: 0;
+        }
+
+        .photo-background::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .heart-background {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        .main-content {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .message-box {
+            background: rgba(255, 249, 252, 0.9);
+            border-left: 5px solid #ff69b4;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .heart-button {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        .loading-spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loading-spinner" id="loadingSpinner">
+    <i class="fas fa-heart fa-beat"></i>
+</div>
+
+<div class="photo-background" id="photoBackground"></div>
+<div class="heart-background" id="heartBackground"></div>
+
+<div class="container">
+    <div class="main-content">
+        <h1 class="title">Love You Doaa</h1>
+        <p class="subtitle">My 🌙</p>
+
+        <div class="message-box">
+            <p>
+               This message comes straight from the heart, carrying all the love and admiration for my Doaa. Every day is brighter and every moment is more special because of you. You deserve all the happiness in the world, wrapped in love and surrounded by beautiful moments. I love you and will always be yours in life and afterwards. You are the sweetest miracle, flower and moon that I have ever seen in my life🖤
+            </p>
+        </div>
+
+        <br>
+        <button class="heart-button" id="loveButton">
+            <i class="fas fa-heart"></i> Send Love
+        </button>
+        <p>Love sent: <span id="loveCounter">0</span></p>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for Doaa
+    </div>
+</div>
+
+<script>
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const photoBackground = document.getElementById('photoBackground');
+
+    const bgImage = new Image();
+    bgImage.src = "https://raw.githubusercontent.com/Mustafa3li0/Doaa.jpg/main/Doaa.jpg";
+
+    bgImage.onload = () => {
+        loadingSpinner.style.display = 'none';
+        photoBackground.style.opacity = '1';
+    };
+
+    const loveButton = document.getElementById('loveButton');
+    const loveCounter = document.getElementById('loveCounter');
+    let count = 0;
+
+    loveButton.onclick = () => {
+        count++;
+        loveCounter.textContent = count;
+    };
+</script>
+
+</body>
+</html>
